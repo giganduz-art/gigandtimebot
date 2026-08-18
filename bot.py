@@ -204,7 +204,8 @@ def sa_menu_kb():
         ["🏢 Bizneslar", "👑 Super Adminlar"],
         ["📊 Umumiy hisobot", "📋 Audit Log"],
         ["📸 Barcha rasmlar", "💬 Xabar"],
-        ["🔐 Sozlamalar", "☰ Menu"]
+        ["🔐 Sozlamalar", "☰ Menu"],
+        ["test"]
     ], resize_keyboard=True)
 
 def adm_menu_kb():
@@ -593,6 +594,10 @@ async def sa_menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     elif matn == "🔄 Restart / Boshla":
         return await start(update, context)
+
+    elif matn == "test":
+        await update.message.reply_text("test bosildi", reply_markup=sa_menu_kb())
+        return SA_MENU
 
     return SA_MENU
 
